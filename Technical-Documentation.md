@@ -1,0 +1,1 @@
+This is complex documentation made for people who need to modify or update low level parts of the project. Or for people who are intressed in learning how all the components work together.
