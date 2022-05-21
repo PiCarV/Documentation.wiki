@@ -25,7 +25,8 @@ Written in Python this interfaces with the Servo Motors and H-Bridge to control 
 This program written in Python is responsible for creating a hotspot and runs every time the Raspberry Pi is started. When the Pi boots up the first thing the program does is stop the HostAPD. HostAPD is used for creating hotspots on the Raspberry Pi. Next the program sets the WiFi Country Code as this needs to be set for the WiFi to start. Then the code grabs the raspberry Pi's mac address and takes the last 6 characters. Then we write a new HostAPD configuration file with a custom SSID using the mac Address to generate a random but consistent name so that people can distinguish multiple Pi Cars. Finally we start the HostAPD service so the hotspot can be created.
 
 ### Mjpeg-Streamer
-The Mjpeg Streamer is a program you can find here [here](https://github.com/pikvm/ustreamer). The raspberry pi simply starts this every time it boots up.
+The Mjpeg Streamer is a program you can find [here](https://github.com/pikvm/ustreamer). The raspberry pi simply starts this every time it boots up.
 
-# Communicating with the Car
+# Setting Up The Raspberry Pi
+To setup the Raspberry Pi's perfectly every time we create a custom Image that can be burnt onto an SD Card. This is accomplished through running a python script called `setup.py` in the Car Software repository. This script creates 2 docker containers one contains a Raspberry Pi emulator that gets configured using a software called Ansible. This runs what are known as playbooks. A playbook is just a list of commands that are exicuted one after another until the raspberry pi is setup. Finally the Ansible script converts the Raspberry Pi emulator into a bootable raspberry Pi image.
 
