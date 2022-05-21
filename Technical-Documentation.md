@@ -15,6 +15,9 @@ The new software that runs on the Raspberry Pi has 4 fundamental services that w
 - The Hotspot Service
 - The Mjpeg-Streamer
  
+The Diagram below shows how these components work together.
+![Block Diagram](https://github.com/PiCarV/Documentation/blob/main/Images/Overview.png)
+
 ### Socket Server
 This Program written in TypeScript communicates using WebSockets on port 3000. When a command is sent to the Pi Car the Server broadcasts the command to the Driver and also sends back the command so we can listen in and record data from the PiCar
 
