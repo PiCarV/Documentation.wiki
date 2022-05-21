@@ -18,8 +18,14 @@ The new software that runs on the Raspberry Pi has 4 fundamental services that w
 ### Socket Server
 This Program written in TypeScript communicates using WebSockets on port 3000. When a command is sent to the Pi Car the Server broadcasts the command to the Driver and also sends back the command so we can listen in and record data from the PiCar
 
-## Driver
+### Driver
 Written in Python this interfaces with the Servo Motors and H-Bridge to control the car. It receives commands by listening to the Socket Server.
+
+### Hotspot Service
+This program written in Python is responsible for creating a hotspot and runs every time the Raspberry Pi is started. When the Pi boots up the first thing the program does is stop the HostAPD. HostAPD is used for creating hotspots on the Raspberry Pi. Next the program sets the WiFi Country Code as this needs to be set for the WiFi to start. Then the code grabs the raspberry Pi's mac address and takes the last 6 characters. Then we write a new HostAPD configuration file with a custom SSID using the mac Address to generate a random but consistent name so that people can distinguish multiple Pi Cars. Finally we start the HostAPD service so the hotspot can be created.
+
+### Mjpeg-Streamer
+The Mjpeg Streamer is a program you can find here [here](https://github.com/pikvm/ustreamer). The raspberry pi simply starts this every time it boots up.
 
 # Communicating with the Car
 
